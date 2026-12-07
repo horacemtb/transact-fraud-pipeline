@@ -1,0 +1,12 @@
+data/
+outputs/
+*.csv
+!/reports/local/tables/*.csv
+*.parquet
+spark-warehouse/
+artifacts/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+*.log

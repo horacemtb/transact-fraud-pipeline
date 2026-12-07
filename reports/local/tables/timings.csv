@@ -1,0 +1,13 @@
+stage,seconds
+write_parquet,5.69470127500017
+csv_aggregation,1.2673020610000094
+parquet_aggregation,0.2652774939997471
+cache_first,2.731577109999762
+cache_repeat,0.15618438000001333
+feature_selection,22.823137959000178
+prepare_features,4.042394532000344
+optuna_search,92.8118304679997
+feature_importance,33.70788925700026
+test_evaluation,2.0199584830002095
+customer_bootstrap,10.182679868000378
+notebook_total,213.408184249

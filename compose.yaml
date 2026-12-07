@@ -1,0 +1,17 @@
+services:
+  notebook:
+    build: .
+    init: true
+    cpus: 4.0
+    mem_limit: 5g
+    memswap_limit: 5g
+    environment:
+      SPARK_LOCAL_IP: "0.0.0.0"
+      SPARK_LOCAL_HOSTNAME: localhost
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:4040:4040"
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - .:/workspace
+      - ./data/raw:/workspace/data/raw:ro
