@@ -1,3 +1,3 @@
 variant,features,excluded,validation_pr_auc,pr_auc_delta,selected
-all,27,,0.990418767001678,0.0,False
-reduced,24,"is_night, merchant_category, chargeback_history_count",0.9907549731004501,0.0003362060987721627,True
+all,27,,0.9904185495980713,0.0,False
+reduced,24,"is_night, merchant_category, chargeback_history_count",0.9907550141023274,0.0003364645042560621,True

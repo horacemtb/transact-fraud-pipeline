@@ -13,6 +13,7 @@ def ranking_areas(positives, negatives):
     precision = tp / (tp + fp)
     false_positive_rate = fp / fp[-1]
 
+    # PR-кривая в Spark начинается с recall=0 и precision первой точки.
     return {
         "pr_auc": np.trapz(np.r_[precision[0], precision], np.r_[0, recall]),
         "roc_auc": np.trapz(np.r_[0, recall], np.r_[0, false_positive_rate]),
@@ -28,7 +29,7 @@ def customer_bootstrap(predictions, threshold, repeats=1000, seed=42):
     if len(np.unique(labels)) != 2 or (customer_ids < 0).any():
         raise ValueError("Для бутстрэпа нужны оба класса и заполненные customer_id")
 
-    # Сортируем один раз. В повторах меняется только вес клиента.
+    # Одинаковые score дают одну точку кривой. Сортируем один раз для всех повторов.
     score_groups = np.r_[0, np.flatnonzero(scores[1:] != scores[:-1]) + 1]
     predicted = scores >= threshold
     true_positives = predicted & (labels == 1)
@@ -55,6 +56,7 @@ def customer_bootstrap(predictions, threshold, repeats=1000, seed=42):
     while len(results) < repeats:
         selected = rng.integers(len(customers), size=len(customers))
         counts = np.bincount(selected, minlength=len(customers))
+        # Все операции клиента получают вес, равный числу его попаданий в повтор.
         weights = counts[customer_ids]
         if weights[labels == 0].sum() and weights[labels == 1].sum():
             results.append(metrics(weights))

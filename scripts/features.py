@@ -38,6 +38,7 @@ is_fraud INT,
 split STRING
 """
 
+# Списки содержат признаки до one-hot кодирования и проверки кандидатов на исключение.
 NUMERIC_FEATURES = [
     "avg_amount_deviation_sigma", "geo_velocity_kmh", "geo_distance_km",
     "session_duration_sec", "cards_on_device_30d", "failed_attempts_before_success",
@@ -51,6 +52,7 @@ CATEGORY_FEATURES = [
     "card_present_cnp", "order_shipping_speed",
 ]
 
+# Эти формулы входят в сохранённую модель, чтобы при прогнозе использовались те же преобразования.
 FEATURE_SQL = """
 SELECT *,
     LOG1P(transaction_amount) AS log_amount,
@@ -62,6 +64,7 @@ FROM __THIS__
 
 
 def read_sample(spark, path):
+    # Явная схема сохраняет типы, а проверка заголовка ловит изменения порядка столбцов.
     return (
         spark.read.schema(SAMPLE_SCHEMA).option("header", True)
         .option("mode", "FAILFAST").option("enforceSchema", False)
