@@ -1,9 +1,8 @@
 # transact-fraud-pipeline
 
 Выявление мошеннических транзакций с помощью PySpark. Задача — оценить качество на транзакциях новых клиентов.
-На validation сравниваются обычная логистическая регрессия, логистическая регрессия с весами классов,
-базовый Random Forest и Random Forest после 10 попыток Optuna. Optuna настраивает только Random Forest.
-Параметры обеих логистических регрессий фиксированы.
+На validation сравниваются обычная логистическая регрессия, логистическая регрессия с весами классов
+и Random Forest. Для каждого варианта Optuna выполняет 10 попыток подбора параметров.
 
 Данные: [CreditTransAct](https://data.mendeley.com/datasets/y64bbnm2s3/1), CC BY 4.0, синтетические.
 Исходный CSV содержит 15 млн операций и 34 столбца, занимает около 5 ГБ. Таргет — `is_fraud`.
@@ -26,34 +25,30 @@
    docker compose exec notebook python scripts/prepare_sample.py --fraction 0.05 --seed 42 --train 0.60 --validation 0.10 --test 0.30
    ```
 
-   | Параметр | Что менять | По умолчанию |
-   | --- | --- | --- |
-   | `--source` | Путь к исходному CSV | `data/raw/credit_card_fraud.csv` |
-   | `--output` | Папка для выборки и сводки | `data/sample/` |
-   | `--fraction` или `--size` | Доля исходных строк или точное число строк | `0.05`, то есть 750 тыс. |
-   | `--seed` | Случайный отбор строк и распределение клиентов по частям | `42` |
-   | `--chunk-size` | Строк за одно чтение CSV. Уменьшить при нехватке памяти | `50000` |
-   | `--train`, `--validation`, `--test` | Целевые доли разделения по клиентам. В сумме должны давать 1 | `0.60 / 0.10 / 0.30` |
-
-   Для воспроизведения сохранить исходный файл, seed и размер порции. Один клиент попадает в одну часть
-   данных, поэтому доли транзакций могут немного отличаться от заданных. При другом `--output` поменять
-   `SAMPLE_DIR` в обоих ноутбуках.
-
-3. Выполнить сначала `eda_local.ipynb`, затем `fraud_pipeline_local.ipynb`. EDA создаёт список кандидатов на исключение,
-   который основной ноутбук проверяет на validation. Чтобы увидеть итог проверки прямо в EDA, после прогона
-   основного ноутбука повторно выполнить ячейку раздела 4.
-
-   **В терминале**
+3. Выполнить `eda_local.ipynb`, затем `fraud_pipeline_local.ipynb`.
 
    ```powershell
    docker compose exec -T notebook jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 eda_local.ipynb
    docker compose exec -T notebook jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 fraud_pipeline_local.ipynb
    ```
 
-   **В VS Code** открыть ноутбук, нажать **Select Kernel → Existing Jupyter Server** и подключиться к
-   `http://localhost:8888/?token=...`. Получить токен командой `docker compose exec notebook jupyter server list`.
-   Для запуска в браузере открыть тот же адрес и выполнить **Run → Run All Cells**.
-   [Подключение ядра в VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_connect-to-a-remote-jupyter-server)
+   В VS Code выбрать **Select Kernel → Existing Jupyter Server** и подключиться к `http://localhost:8888/?token=...`.
+   Токен получить командой `docker compose exec notebook jupyter server list`.
+
+## Параметры выборки
+
+| Параметр | Что менять | По умолчанию |
+| --- | --- | --- |
+| `--source` | Путь к исходному CSV | `data/raw/credit_card_fraud.csv` |
+| `--output` | Папка для выборки и сводки | `data/sample/` |
+| `--fraction` или `--size` | Доля исходных строк или точное число строк | `0.05`, то есть 750 тыс. |
+| `--seed` | Случайный отбор строк и распределение клиентов по частям | `42` |
+| `--chunk-size` | Строк за одно чтение CSV. Уменьшить при нехватке памяти | `50000` |
+| `--train`, `--validation`, `--test` | Целевые доли разделения по клиентам. В сумме должны давать 1 | `0.60 / 0.10 / 0.30` |
+
+Для воспроизведения сохранить исходный файл, seed и размер порции. Один клиент попадает в одну часть
+данных, поэтому доли транзакций могут немного отличаться от заданных. При другом `--output` поменять
+`SAMPLE_DIR` в обоих ноутбуках.
 
 ## Результаты
 

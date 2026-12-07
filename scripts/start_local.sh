@@ -6,7 +6,8 @@ mkdir -p /workspace/outputs/local/spark/events
 export SPARK_HISTORY_OPTS="\
 -Dspark.history.fs.logDirectory=file:///workspace/outputs/local/spark/events \
 -Dspark.history.ui.port=18080 \
--Dspark.ui.retainedStages=3000"
+-Dspark.ui.retainedJobs=3000 \
+-Dspark.ui.retainedStages=10000"
 
 SPARK_HOME=$(python -c 'import pathlib, pyspark; print(pathlib.Path(pyspark.__file__).parent)')
 "$SPARK_HOME/bin/spark-class" org.apache.spark.deploy.history.HistoryServer \

@@ -1,0 +1,8 @@
+phase,candidate,excluded,pr_auc,pr_auc_delta,within_budget
+baseline,,,0.9870350929572184,0.0,True
+single,is_night,is_night,0.9872107892830014,0.00017569632578307015,True
+single,merchant_category,merchant_category,0.9871651273188974,0.00013003436167902116,True
+single,chargeback_history_count,chargeback_history_count,0.9870344255912628,-6.673659556089007e-07,True
+combined,is_night,is_night,0.9872107892830014,0.00017569632578307015,True
+combined,merchant_category,"is_night, merchant_category",0.9873167184808652,0.00028162552364685567,True
+combined,chargeback_history_count,"is_night, merchant_category, chargeback_history_count",0.9873181182941916,0.0002830253369732194,True
