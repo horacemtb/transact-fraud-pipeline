@@ -35,6 +35,18 @@
    В VS Code выбрать **Select Kernel → Existing Jupyter Server** и подключиться к `http://localhost:8888/?token=...`.
    Токен получить командой `docker compose exec notebook jupyter server list`.
 
+## Облачный запуск
+
+Загрузить `fraud_pipeline_cloud.ipynb` в JupyterLab проекта DataSphere. Запустить существующий кластер Yandex Data Processing.
+В конфигурации исполнения ноутбука выбрать **Для кластера Yandex Data Processing** и Spark-коннектор к этому кластеру.
+
+В настройках ноутбука указать приватный бакет с полным `raw/credit_card_fraud.csv`. Коннектор обеспечивает доступ
+к Object Storage. Выполнить ячейки сверху вниз. Ноутбук обработает весь CSV в Spark, подберёт параметры одной
+взвешенной логистической регрессии на validation и оценит её на test.
+
+Модель, прогнозы, Parquet, метрики и HTML-дашборд сохраняются в `results/<RUN_ID>/` в бакете.
+Файл `metrics.json` появляется после завершения прогона. По окончании остановить JupyterLab и кластер.
+
 ## Параметры выборки
 
 | Параметр | Что менять | По умолчанию |
