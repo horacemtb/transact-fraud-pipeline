@@ -1,0 +1,10 @@
+stage,seconds
+csv_to_parquet,409.1225282769999
+cache_first_pass,149.82054523599982
+cache_second_pass,4.010225727000034
+prepare_features,302.8991268540001
+optuna,1817.701440195
+test_metrics_and_bootstrap,144.15673834499967
+save_and_check_model,113.70913571599976
+feature_importance,160.0517494630003
+total,3123.8537009549996

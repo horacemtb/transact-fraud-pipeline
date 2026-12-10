@@ -1,0 +1,17 @@
+segment,is_fraud,fraud_prediction,count
+A_established,0,0,1758728
+A_established,0,1,319
+A_established,1,0,2102
+A_established,1,1,45062
+B_regular,0,0,1296682
+B_regular,0,1,239
+B_regular,1,0,1584
+B_regular,1,1,53859
+C_new,0,0,836967
+C_new,0,1,185
+C_new,1,0,1149
+C_new,1,1,63328
+D_guest,0,0,396243
+D_guest,0,1,90
+D_guest,1,0,914
+D_guest,1,1,53464

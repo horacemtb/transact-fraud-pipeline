@@ -1,0 +1,18 @@
+(1) MapPartitionsRDD[51] at javaToPython at NativeMethodAccessorImpl.java:0 []
+ |  MapPartitionsRDD[50] at javaToPython at NativeMethodAccessorImpl.java:0 []
+ |  SQLExecutionRDD[49] at javaToPython at NativeMethodAccessorImpl.java:0 []
+ |  MapPartitionsRDD[48] at javaToPython at NativeMethodAccessorImpl.java:0 []
+ |  ShuffledRowRDD[45] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+ +-(5) MapPartitionsRDD[44] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+    |  MapPartitionsRDD[43] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+    |  MapPartitionsRDD[42] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+    |  MapPartitionsRDD[41] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+    |  MapPartitionsRDD[40] at collect at /tmp/ipykernel_3250/2484637176.py:14 []
+    |  *(1) ColumnarToRow
++- FileScan parquet [transaction_amount#190,transaction_amount_bin#191,avg_amount_deviation_sigma#192,merchant_category#193,merchant_risk_score#194,merchant_category_vs_history#195,geo_velocity_kmh#196,geo_velocity_bin#197,geo_distance_km#198,geo_distance_bin#199,merchant_location#200,country_consistency#201,ip_address_type#202,device_fingerprint_match#203,session_duration_sec#204,session_duration_bin#205,network_carrier_type#206,cards_on_device_30d#207L,cvv_match_status#208,three_ds_auth_result#209,tokenization_used#210,failed_attempts_before_success#211L,transaction_velocity_1h#212,time_of_transaction#213,... 11 more fields] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://volobuyev-dmitry-transact-fraud/results/20261210-181728-ff7bee/p..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<transaction_amount:double,transaction_amount_bin:string,avg_amount_deviation_sigma:double,...
+ MapPartitionsRDD[31] at toPandas at /tmp/ipykernel_3250/2484637176.py:6 []
+    |      CachedPartitions: 5; MemorySize: 777.0 MiB; DiskSize: 0.0 B
+    |  MapPartitionsRDD[30] at toPandas at /tmp/ipykernel_3250/2484637176.py:6 []
+    |  MapPartitionsRDD[29] at toPandas at /tmp/ipykernel_3250/2484637176.py:6 []
+    |  MapPartitionsRDD[28] at toPandas at /tmp/ipykernel_3250/2484637176.py:6 []
+    |  FileScanRDD[27] at toPandas at /tmp/ipykernel_3250/2484637176.py:6 []

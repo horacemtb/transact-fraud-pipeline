@@ -2,6 +2,7 @@ data/
 outputs/
 *.csv
 !/reports/local/tables/*.csv
+!/reports/cloud/tables/*.csv
 *.parquet
 spark-warehouse/
 artifacts/

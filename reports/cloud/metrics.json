@@ -1,0 +1,87 @@
+{
+  "run_id": "20261210-181728-ff7bee",
+  "source": "s3a://volobuyev-dmitry-transact-fraud/raw/credit_card_fraud.csv",
+  "rows": 15000000,
+  "spark_application_id": "application_1796924732694_0004",
+  "model": "s3a://volobuyev-dmitry-transact-fraud/results/20261210-181728-ff7bee/models/logistic_weighted",
+  "predictions": "s3a://volobuyev-dmitry-transact-fraud/results/20261210-181728-ff7bee/predictions/test",
+  "model_name": "logistic_weighted",
+  "seed": 42,
+  "split_rule": "pandas hash(customer_id|seed) modulo 1000000; 60/10/30",
+  "numeric_features": [
+    "avg_amount_deviation_sigma",
+    "geo_velocity_kmh",
+    "geo_distance_km",
+    "session_duration_sec",
+    "cards_on_device_30d",
+    "failed_attempts_before_success",
+    "account_age_days",
+    "log_amount",
+    "cnp_new_device"
+  ],
+  "categorical_features": [
+    "merchant_risk_score",
+    "merchant_category_vs_history",
+    "merchant_location",
+    "country_consistency",
+    "ip_address_type",
+    "device_fingerprint_match",
+    "network_carrier_type",
+    "cvv_match_status",
+    "three_ds_auth_result",
+    "tokenization_used",
+    "transaction_velocity_1h",
+    "time_of_transaction",
+    "account_credential_change_recency",
+    "card_present_cnp",
+    "order_shipping_speed"
+  ],
+  "optuna_trials": 10,
+  "parameters": {
+    "fraud_weight_multiplier": 1.3146091546310463,
+    "regParam": 0.0003487351559952693,
+    "elasticNetParam": 0.15599452033620265
+  },
+  "best_fit_seconds": 234.56928896699992,
+  "validation_pr_auc_optuna": 0.9921721842410671,
+  "threshold": 0.95,
+  "score_rule": "score >= threshold",
+  "ranking_bins": 501,
+  "bootstrap_blocks": 200,
+  "bootstrap_repeats": 1000,
+  "test_fraud_rate": 0.04909469586547297,
+  "test_metrics": [
+    {
+      "metric": "pr_auc",
+      "estimate": 0.9920716094232791,
+      "lower_95": 0.9918209943970848,
+      "upper_95": 0.9922907354781293
+    },
+    {
+      "metric": "roc_auc",
+      "estimate": 0.9992093931373608,
+      "lower_95": 0.9991817557641157,
+      "upper_95": 0.9992348775305403
+    },
+    {
+      "metric": "precision",
+      "estimate": 0.9961532422672319,
+      "lower_95": 0.9959071321839436,
+      "upper_95": 0.99643499547617
+    },
+    {
+      "metric": "recall",
+      "estimate": 0.9740406932114765,
+      "lower_95": 0.9734077739113628,
+      "upper_95": 0.9745942639263326
+    },
+    {
+      "metric": "f1",
+      "estimate": 0.9849728772077222,
+      "lower_95": 0.9846342835884099,
+      "upper_95": 0.9852701188045371
+    }
+  ],
+  "model_reload_max_score_difference": 0.0,
+  "dashboard": "s3a://volobuyev-dmitry-transact-fraud/results/20261210-181728-ff7bee/dashboard.html"
+}
